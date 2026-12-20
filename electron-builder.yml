@@ -1,0 +1,41 @@
+appId: id.pixelab.pixelcore
+productName: PIXELCORE
+copyright: Copyright © 2026 PIXELAB
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+asar: true
+npmRebuild: false
+compression: maximum
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+nsis:
+  artifactName: PIXELCORE-${version}-Setup-${arch}.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  packElevateHelper: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: PIXELCORE
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+portable:
+  artifactName: PIXELCORE-${version}-Portable-${arch}.${ext}
+linux:
+  target:
+    - dir
+  category: Education
+  icon: build/icon.png
+  artifactName: PIXELCORE-${version}-linux-${arch}.${ext}
+mac:
+  target: dir
+  category: public.app-category.education
